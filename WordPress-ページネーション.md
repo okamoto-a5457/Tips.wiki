@@ -169,7 +169,123 @@ function get_responsive_pagination($_pagination_range_pc, $_pagination_range_sp)
 
 ### CSS
 ```
+/*------------------------------------*\ page \*------------------------------------*/
+.pnations_bottom {
+  padding: 0;
+  margin: 0;
+} 
+/* cms-pagination */
+.cms-pagination {
+  width: 100%;
+  overflow: inherit;
+  margin-top: 40px;
+  font-size: 3.2vw;
+}
+.cms-pagination ul {
+  position: relative;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+}
+.cms-pagination ul li {
+  position: relative;
+  float: left;
+  left: -50%;
+  width: 7vw;
+  height: 10vw;
+  display: table;
+  margin: 0 2px;
+  display: none;
+  font-weight: bold;
+  font-size: 1.6rem;
+  a {
+    color: $color-primary;
+  }
+}
+.cms-pagination ul li .pstv {
+  display: none;
+}
+.cms-pagination ul li.pagination-no-num {
+  width: 9vw;
+  height: 9vw;
+  display: table;
+}
+.cms-pagination ul li.pagination-no-num span {
+  color: #ccc;
+}
+.cms-pagination ul li.pagination-sp {
+  display: table;
+}
+.cms-pagination ul li.pagination-index {
+  display: table;
+  position: relative;
+  margin: 0 20px;
+  &::before {
+    content: "";
+    width: 55px;
+    height: 55px;
+    border-radius: 54% 43% 56% 44% / 50% 50% 50% 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+.cms-pagination ul li a,
+.cms-pagination ul li span {
+  width: 100%;
+  height: 100%;
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+  position: relative;
+}
+.cms-pagination ul li span {
+  color: $color-primary;
+}
+.pagination-txt {
+  display: none;
+}
+.pagination-txt span {
+  color: #999;
+}
+@media print, screen and (min-width: 795px) {
+  .cms-pagination {
+    width: 100%;
+    overflow: inherit;
+    margin-top: 40px;
+    font-size: 1.2em;
+  }
+  .cms-pagination ul li {
+    font-size: 2.8rem;
+    width: 40px;
+    height: 40px;
+    margin: 0 8px;
+    display: table; // border: 1px solid $color-primary; } .cms-pagination ul li a { -webkit-transition: 0.1s ease;
+    -moz-transition: 0.1s ease;
+    transition: 0.1s ease;
+    // background-color: #fff;
+  }
+  .cms-pagination ul li a:hover {
+    color: $color-primary;
+    -webkit-transition: 0.1s ease;
+    -moz-transition: 0.1s ease;
+    transition: 0.1s ease;
+  }
+  .cms-pagination ul li.pagination-no-num {
+    width: 40px;
+    height: 40px;
+  }
+  .pagination-txt {
+    display: none;
+  }
+}
 ```
 ### テンプレート
 ```
+ <div class="page"> <?php
+            if ($wp_query->max_num_pages > 1):// ここからページャー
+            ?> <div style="clear: both"></div> <?php get_responsive_pagination(7, 3); ?> <?php endif;?>
+            <?php wp_reset_query(); ?>
+</div>
 ```
