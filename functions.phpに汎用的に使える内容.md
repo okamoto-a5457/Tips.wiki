@@ -155,3 +155,18 @@ function post_background_change() {
 add_filter( 'jpeg_quality', function( $arg ){ return 100; } );
 
 ```
+
+### 投稿タイプによって投稿表示件数を変える
+```
+add_action( 'pre_get_posts', 'my_custom_query_vars' );
+function my_custom_query_vars( $query ) {
+	/* @var $query WP_Query */
+	if ( !is_admin() && $query->is_main_query()) {
+		if ( is_post_type_archive('gallery') ) {
+			$query->set( 'posts_per_page' , 18 );//表示したい数
+		}else{}
+	}
+	return $query;
+}
+```
+### 
