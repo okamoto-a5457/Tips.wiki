@@ -60,6 +60,8 @@ input[type="email"],
 input[type="tel"],
 input[type="number"],
 input[type="password"]{
+box-sizing: border-box;
+width: 400px;
 }
 </style>
 <input type="text">
@@ -68,3 +70,4 @@ input[type="password"]{
 <input type="number">
 <input type="password">
 ```
+ここでは、size="60"などは使わず、cssで値を与えないとブラウザによって意図した幅と変わることがある。
