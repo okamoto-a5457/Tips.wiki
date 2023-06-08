@@ -1,4 +1,11 @@
-
+起動コマンド
+```
+docker-compose up -d
+```
+終了コマンド
+```
+docker-compose down
+```
 docker-compose.yml
 ```
 version: "3.7"
