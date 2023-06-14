@@ -169,4 +169,25 @@ function my_custom_query_vars( $query ) {
 	return $query;
 }
 ```
-### 
+
+### 上位権限がメディアにアップロードした画像を消させないようにする
+
+```
+function restrict_media_deletion_capability() {
+    $current_user = wp_get_current_user();
+    
+    // 管理者以外の場合に制限を適用
+    if (!current_user_can('administrator')) {
+        // 上位の権限を持つユーザーロールを取得
+        $user_roles = array('editor', 'author'); // 削除を制限したい上位ユーザーロールを指定
+        
+        // 上位の権限を持つユーザーロールに対して削除権限を剥奪
+        foreach ($user_roles as $role) {
+            $user_role = get_role($role);
+            $user_role->remove_cap('delete_posts');
+            $user_role->remove_cap('delete_published_posts');
+        }
+    }
+}
+add_action('admin_init', 'restrict_media_deletion_capability');
+```
