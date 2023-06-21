@@ -1,0 +1,7 @@
+```
+@function vw($size, $viewport: 375) {
+  $rate: 100 / $viewport;
+  @return $rate * $size * 1vw;
+}
+// ↑vw(15) のように記述する
+```
