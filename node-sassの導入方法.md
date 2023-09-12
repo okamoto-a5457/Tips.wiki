@@ -14,7 +14,7 @@ npm install node-sass --save-dev
 
 ```
 "scripts": {
-   "compile:sass": "node-sass sass/style.scss css/style.css -w"
+   "compile:sass": "node-sass sass/style.scss css/style.css --output-style compressed -w"
 }
 ```
 
