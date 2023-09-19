@@ -39,3 +39,17 @@ npm install nodemon --save-dev
 @import 'variables.scss';
 
 ```
+例２：
+```
+// 以前
+@function pc_vw($size, $viewport: 1920) {
+  $rate: 100 / $viewport;
+  @return $rate * $size * 1vw;
+}
+
+// 更新後
+@function pc_vw($size, $viewport: 1920) {
+  $rate: calc(100 / $viewport);
+  @return $rate * $size * 1vw;
+}
+```
