@@ -1,3 +1,5 @@
+functions.phpに記述する方法と、CMS上で追加する方法がある
+以下はfunctions.phpにて
 
 ```
 
