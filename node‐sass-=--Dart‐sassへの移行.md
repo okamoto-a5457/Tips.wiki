@@ -14,10 +14,11 @@ npm install sass
 3. スクリプトの確認
 package.json内のscriptsセクションで、Sassのコンパイルに関するスクリプトがnode- sassからsassに変更されていることを確認
 ```
-"scripts": {
-"build:css": "sass src/styles/index.scss dist/styles/index.css",
-...
-},
+  "scripts": {
+    "compile:sass": "sass src/sass/style.scss html/wp-content/themes/rikaon/assets/torishin/css/style.css --style compressed",
+    "watch:sass": "nodemon -e scss -x \"npm run compile:sass\"",
+    "dev": "npm-run-all --parallel watch:sass compile:sass"
+  },...
 
 ```
 
