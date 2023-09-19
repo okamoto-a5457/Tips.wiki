@@ -21,6 +21,11 @@ package.json内のscriptsセクションで、Sassのコンパイルに関する
   },...
 
 ```
+※nodemonのインストール
+```
+npm install nodemon --save-dev
+
+```
 
 
 4. インポートステートメントを更新
