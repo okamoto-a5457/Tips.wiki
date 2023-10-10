@@ -1,4 +1,4 @@
-1. Node.jsインストール確認
+1. Node.jsがインストールされていることが前提です
 
 2. npmパッケージをプロジェクトディレクトリにインストール
 
@@ -12,7 +12,7 @@ $ npm init -y
 $ npm install sass
 ```
 
-4. package.jsonでコンパイル先を記述
+4. package.jsonで script{} 内にコンパイル先を伴うコマンドを記述（任意）
 
 例
 ```
